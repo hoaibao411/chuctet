@@ -59,6 +59,10 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-o
 .env.open .seal{opacity:0;transform:scale(1.6)}
 .env.open .e-flap{transform:rotateX(180deg);z-index:0;background:linear-gradient(0deg,#9e0d15,#6e070d)}
 .env.open .e-letter{transform:translateY(-78%)}
+.env{transition:opacity .45s,transform .45s}
+.env.closing .e-letter{transition:transform .8s cubic-bezier(.5,0,.6,1)}
+.env.closing .e-flap{transition:transform .6s .8s ease,z-index 0s .8s}
+.env.closing .seal{transition:opacity .35s 1.35s,transform .35s 1.35s}
 .env.gone{opacity:0;transform:translateY(40px) scale(.85);transition:opacity .45s,transform .45s}
 .card{position:fixed;inset:0;z-index:8;display:none;place-items:center;padding:16px;background:rgba(20,2,5,.55);backdrop-filter:blur(3px)}
 .card.on{display:grid}
@@ -369,7 +373,10 @@ function showLetter(anim){
  $("card").classList.add("on");state.stage="letter";save();typeWish();if(anim)burst(4);
 }
 $("next").addEventListener("click",()=>{state.idx++;save();typeWish();launch(W/2,H*.2)});
-$("close").addEventListener("click",()=>{$("card").classList.remove("on");$("env").classList.remove("open","gone");state.stage="env";save()});
+$("close").addEventListener("click",()=>{$("card").classList.remove("on");state.stage="env";save();
+ const e=$("env");opening=true;e.classList.remove("gone");
+ setTimeout(()=>{e.classList.add("closing");e.classList.remove("open")},500);
+ setTimeout(()=>{e.classList.remove("closing");opening=false},2300)});
 
 function pick(){let t=PRIZES.reduce((a,p)=>a+p[2],0)*Math.random();for(const p of PRIZES){if((t-=p[2])<0)return p}return PRIZES[0]}
 $("lixi").addEventListener("click",()=>{$("packet").style.display="";$("packet").classList.remove("got");$("prize").classList.remove("on");$("lxHint").style.display="";$("lx").classList.add("on")});
